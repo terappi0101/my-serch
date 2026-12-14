@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>My Search</title>
+  <style>
+    :root { color-scheme: light; --blue:#4285f4; --text:#202124; --muted:#5f6368; --line:#dadce0; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; background:#fff; color:var(--text);
+      font-family:Arial,"Noto Sans JP",sans-serif; }
+    header { height:64px; display:flex; align-items:center; justify-content:flex-end;
+      padding:0 28px; gap:18px; color:var(--muted); font-size:14px; }
+    header a { color:inherit; text-decoration:none; }
+    header a:hover { text-decoration:underline; }
+    .avatar { width:34px; height:34px; border-radius:50%; background:#e8f0fe;
+      color:#1967d2; display:grid; place-items:center; font-weight:700; }
+    main { width:min(760px, calc(100% - 32px)); margin: min(13vh,125px) auto 48px; }
+    .brand { text-align:center; font-size:clamp(42px,8vw,68px); font-weight:600;
+      letter-spacing:-3px; margin:0 0 28px; }
+    .brand span:nth-child(1), .brand span:nth-child(4) { color:#4285f4; }
+    .brand span:nth-child(2), .brand span:nth-child(6) { color:#ea4335; }
+    .brand span:nth-child(3) { color:#fbbc05; }
+    .brand span:nth-child(5) { color:#34a853; }
+    .search-wrap { border:1px solid var(--line); border-radius:28px; height:54px;
+      display:flex; align-items:center; padding:0 17px; gap:12px;
+      box-shadow:0 1px 5px rgba(32,33,36,.12); }
+    .search-wrap:focus-within,.search-wrap:hover { box-shadow:0 1px 8px rgba(32,33,36,.22); }
+    .search-icon { color:var(--muted); font-size:19px; }
+    input { border:0; outline:0; flex:1; min-width:0; font-size:16px; color:var(--text); }
+    .clear { border:0; background:none; color:var(--muted); font-size:21px; cursor:pointer; }
+    .buttons { display:flex; justify-content:center; gap:12px; margin:28px 0 18px; }
+    button.action { border:1px solid #f8f9fa; background:#f8f9fa; color:#3c4043;
+      padding:10px 17px; border-radius:4px; font-size:14px; cursor:pointer; }
+    button.action:hover { border-color:var(--line); box-shadow:0 1px 1px rgba(0,0,0,.1); }
+    .hint { text-align:center; color:var(--muted); font-size:12px; line-height:1.7; }
+    .results { margin:44px auto 0; padding-top:24px; border-top:1px solid #f1f3f4; }
+    .setup { background:#f8f9fa; border:1px solid #e8eaed; border-radius:12px;
+      padding:16px 18px; margin-top:30px; font-size:14px; line-height:1.7; }
+    .setup strong { display:block; margin-bottom:5px; }
+    .setup code { overflow-wrap:anywhere; background:#eef1f5; padding:2px 5px; border-radius:4px; }
+    .setup a { color:#1967d2; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:28px 12px; }
+    /* Google Programmable Search Element: keep its results within this page. */
+    .gsc-control-cse { padding:0 !important; border:0 !important; background:transparent !important; }
+    @media (max-width:520px) { header { padding:0 16px; } main { margin-top:12vh; } }
+  </style>
+  <!-- After creating a Programmable Search Engine, replace YOUR_SEARCH_ENGINE_ID below. -->
+  <script async src="https://cse.google.com/cse.js?cx=YOUR_SEARCH_ENGINE_ID"></script>
+</head>
+<body>
+  <header>
+    <a href="https://www.google.com/" target="_blank" rel="noopener">Google</a>
+    <a href="https://myaccount.google.com/" target="_blank" rel="noopener">Googleアカウント</a>
+    <div class="avatar" title="Googleアカウントはブラウザ側で管理されます">G</div>
+  </header>
+  <main>
+    <h1 class="brand" aria-label="My Search">
+      <span>M</span><span>y</span> <span>S</span><span>e</span><span>a</span><span>r</span><span>ch</span>
+    </h1>
+    <form id="searchForm" role="search">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="ウェブを検索" autocomplete="off" aria-label="検索ワード">
+        <button class="clear" type="button" id="clear" aria-label="入力を消去">×</button>
+      </div>
+      <div class="buttons">
+        <button class="action" type="submit">Google検索</button>
+        <button class="action" type="button" id="lucky">検索結果を開く</button>
+      </div>
+    </form>
+    <p class="hint">検索結果はこのページ内に表示されます（検索エンジンIDの設定が必要です）。</p>
+    <section class="results" aria-label="検索結果">
+      <div class="gcse-search"></div>
+    </section>
+    <section class="setup">
+      <strong>初回設定が必要です</strong>
+      1. <a href="https://programmablesearchengine.google.com/" target="_blank" rel="noopener">Google Programmable Search Engine</a> で検索エンジンを作成します。<br>
+      2. 検索エンジンのID（cx）をコピーします。<br>
+      3. このHTML内の <code>YOUR_SEARCH_ENGINE_ID</code> をそのIDに置き換えます。<br>
+      4. 保存してブラウザで開き直すと、検索結果がこのページ内に表示されます。
+    </section>
+  </main>
+  <footer>My Search · 個人用検索ページ</footer>
+  <script>
+    const input = document.getElementById('q');
+    document.getElementById('clear').addEventListener('click', () => { input.value=''; input.focus(); });
+    document.getElementById('searchForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const term = input.value.trim();
+      if (!term) { input.focus(); return; }
+      // The embedded Programmable Search box is the authoritative in-page search UI.
+      const box = document.querySelector('input.gsc-input');
+      if (box) {
+        box.value = term;
+        const button = document.querySelector('button.gsc-search-button');
+        if (button) button.click();
+      } else {
+        alert('検索エンジンIDを設定すると、ここに検索結果が表示されます。');
+      }
+    });
+    document.getElementById('lucky').addEventListener('click', () => {
+      const term = input.value.trim();
+      if (term) window.open('https://www.google.com/search?q=' + encodeURIComponent(term), '_blank', 'noopener');
+      else input.focus();
+    });
+  </script>
+</body>
+</html>
